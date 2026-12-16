@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<SplitPane dividerPositions="0.42" prefHeight="620.0" prefWidth="950.0"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.patitasspahotelexamen.controller.ServicioController">
+    <items>
+        <!-- Panel izquierdo: Formulario de ingreso -->
+        <VBox spacing="8.0">
+            <padding>
+                <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+            </padding>
+            <children>
+                <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Registro de Servicio" />
+                <GridPane hgap="8.0" vgap="6.0">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="120.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Tipo Servicio:" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="cmbTipoServicio" onAction="#onSeleccionarTipo" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Código:" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtCodigo" promptText="Ej: PEL104 / FI1023" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Mascota:" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtMascota" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Especie:" GridPane.rowIndex="3" />
+                        <ComboBox fx:id="cmbEspecie" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                        <Label text="Peso (kg):" GridPane.rowIndex="4" />
+                        <TextField fx:id="txtPeso" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                        <Label text="Edad (años):" GridPane.rowIndex="5" />
+                        <TextField fx:id="txtEdad" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                        <Label text="RUT Dueño:" GridPane.rowIndex="6" />
+                        <TextField fx:id="txtRutDueno" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                        <Label text="Nombre Dueño:" GridPane.rowIndex="7" />
+                        <TextField fx:id="txtNombreDueno" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                        <Label text="Teléfono (9 díg.):" GridPane.rowIndex="8" />
+                        <TextField fx:id="txtTelefonoDueno" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                    </children>
+                </GridPane>
+
+                <!-- Sección específica Peluquería -->
+                <TitledPane collapsible="false" text="Peluquería">
+                    <content>
+                        <GridPane hgap="8.0" vgap="6.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="110.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Subtipo:" GridPane.rowIndex="0" />
+                                <ComboBox fx:id="cmbSubtipoPeluqueria" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Nivel Pelaje:" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbPelaje" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                        </GridPane>
+                    </content>
+                </TitledPane>
+
+                <!-- Sección específica Guardería -->
+                <TitledPane collapsible="false" text="Guardería">
+                    <content>
+                        <GridPane hgap="8.0" vgap="6.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="110.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Días Estadía:" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtDiasEstadia" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Alimentación:" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbAlimentacion" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                        </GridPane>
+                    </content>
+                </TitledPane>
+
+                <!-- Sección específica Fisioterapia -->
+                <TitledPane collapsible="false" text="Fisioterapia">
+                    <content>
+                        <GridPane hgap="8.0" vgap="6.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="110.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Sesiones:" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtSesiones" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Terapia:" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbTerapia" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                        </GridPane>
+                    </content>
+                </TitledPane>
+
+                <Button maxWidth="Infinity" onAction="#onIngresarClick" text="Ingresar Servicio" />
+            </children>
+        </VBox>
+
+        <!-- Panel derecho: Tabla de servicios y botones de gestión -->
+        <VBox spacing="10.0">
+            <padding>
+                <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+            </padding>
+            <children>
+                <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Servicios Registrados" />
+                <TableView fx:id="tablaServicios" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" prefWidth="90.0" text="Código" />
+                        <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo" />
+                        <TableColumn fx:id="colMascota" prefWidth="110.0" text="Mascota" />
+                        <TableColumn fx:id="colEstado" prefWidth="110.0" text="Estado" />
+                        <TableColumn fx:id="colCosto" prefWidth="100.0" text="Costo ($)" />
+                    </columns>
+                </TableView>
+                <HBox spacing="10.0">
+                    <children>
+                        <Button onAction="#onAvanzarEstadoClick" text="Avanzar Estado" />
+                        <Button onAction="#onEliminarClick" text="Eliminar" />
+                    </children>
+                </HBox>
+                <Label fx:id="lblMensaje" wrapText="true" />
+            </children>
+        </VBox>
+    </items>
+</SplitPane>

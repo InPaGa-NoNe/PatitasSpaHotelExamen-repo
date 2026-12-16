@@ -1,0 +1,37 @@
+-- =====================================================================
+-- Patitas Spa & Hotel - Base de Datos (MySQL / XAMPP)
+-- Crea la base de datos patitas_spa_db y las tablas dueno y servicio_atencion.
+-- =====================================================================
+
+CREATE DATABASE IF NOT EXISTS patitas_spa_db
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE patitas_spa_db;
+
+-- Tabla maestra de dueños
+CREATE TABLE IF NOT EXISTS dueno (
+    rut VARCHAR(15) PRIMARY KEY,
+    nombre_completo VARCHAR(100) NOT NULL,
+    telefono VARCHAR(9) NOT NULL
+);
+
+-- Tabla de servicios de atención (herencia de tabla única)
+CREATE TABLE IF NOT EXISTS servicio_atencion (
+    codigo_atencion VARCHAR(10) PRIMARY KEY,
+    tipo_servicio VARCHAR(20) NOT NULL,
+    nombre_mascota VARCHAR(60) NOT NULL,
+    especie VARCHAR(10) NOT NULL,
+    peso DOUBLE NOT NULL,
+    edad INT NOT NULL,
+    estado VARCHAR(20) NOT NULL,
+    rut_dueno VARCHAR(15) NOT NULL,
+    subtipo_peluqueria VARCHAR(30) NULL,
+    nivel_pelaje VARCHAR(20) NULL,
+    dias_estadia INT NULL,
+    tipo_alimentacion VARCHAR(30) NULL,
+    cantidad_sesiones INT NULL,
+    tipo_terapia VARCHAR(30) NULL,
+    CONSTRAINT fk_servicio_dueno
+        FOREIGN KEY (rut_dueno) REFERENCES dueno(rut)
+);
